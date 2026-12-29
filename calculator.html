@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <style>
+  #display{
+  width:96%;
+ margin-bottom: 10px;
+ height: 50px;
+ overflow:hidden;
+ font-size:16px;
+  }
+  
+    body{
+      margin:0px;
+      padding:0px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+    }
+    #buttons{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      justify-content:space-evenly;
+      
+    }
+    .container{
+      max-width:400px;
+      border:1px solid grey;
+      background-color:#0A0C09;
+      border-radius:7px;
+      padding-bottom:20px;
+
+    }
+    button{
+      height:50px;
+      width:50px;
+      border-radius:50%;
+      border:none;
+      background-color:#1B1F1A;
+      color:white;
+      font-size:20px;
+      
+    }
+    button:active{
+      background-color:#25343F;
+      border:4px solid black;
+    }
+    .Operator{
+     background-color:orange;
+    }
+    .Operator:active{
+      border:3px solid #FFF4D2;
+      background-color:#FFC15C;
+    }
+    #Equal{
+      background-color:#ABD2FA;
+    }
+  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  <div class="container">
+  <input id="display" readonly>
+  <div id="buttons">
+<button onclick="cleardisplay()" class="Operator">AC</button>
+<button onclick="slice('<-')" class="Operator"><-</button>
+  <button onclick="append()" class="Operator">+/_</button>
+  <button onclick="append('/')" class="Operator" >÷</button>   <button onclick="append('7')">7</button> <button onclick="append('8')">8</button> <button onclick="append('9')">9</button>   <button onclick="append('*')" class="Operator">×</button> <button onclick="append('4')">4</button> 
+  <button onclick="append('5')">5</button>   <button onclick="append('6')">6</button> <button onclick="append('-')" class="Operator">-</button>  <button onclick="append('1')">1</button>
+    <button onclick="append('2')">2</button>
+    <button onclick="append('3')">3</button>
+    <button onclick="append('+')"class="Operator">+</button>
+    <button onclick="append('%')">%</button>
+    <button id="Equal" onclick="Calculate()">=</button>
+    <button onclick="append('0')">0</button>
+      </div>
+  </div>
+  <script>
+    const display=document.getElementById("display");
+    function append(input){
+      display.value+=input;
+    }
+    function cleardisplay(){
+      display.value="";
+    }
+    function Calculate(){
+      display.value=eval(display.value);
+    }
+    function slice(){
+      display.value=display.value.slice(0,-1);
+    }
+    
+  </script>
+</body>
+
+</html>
